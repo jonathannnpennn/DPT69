@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verifikasi Keamanan</title>
+
 <!-- TikTok Pixel Code Start -->
 <script>
 !function (w, d, t) {
@@ -6,31 +13,31 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
 
 
-  ttq.load('DCDBM5RC77U4IHGH2UE0');
+  ttq.load('DCJHMRJC77U45FO0M5J0');
   ttq.page();
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
-  
-<!doctype html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verifikasi Usia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
             width: 100%;
             height: 100%;
-            background: #000;
+            background: radial-gradient(circle at 50% 35%, #0d1726 0%, #060a12 70%, #03060a 100%);
+            color: #fff;
+            overflow: hidden;
         }
 
         .popup-overlay {
@@ -39,111 +46,286 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #000;
+            padding: 20px;
             z-index: 999999;
         }
 
-        .age-popup {
-            width: 480px;
-            max-width: 92%;
-            background: #101010;
-            border: 1px solid #2b2b2b;
-            border-radius: 18px;
-            padding: 48px 40px 38px;
+        .verify-card {
+            width: 360px;
+            max-width: 100%;
+            background: rgba(15, 22, 33, 0.92);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            border-radius: 20px;
+            padding: 38px 26px 28px;
             text-align: center;
-            box-shadow: 0 0 40px rgba(255, 255, 255, 0.04);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
         }
 
-        .age-popup h2 {
-            color: #fff;
-            font-size: 24px;
+        /* ================= RING PROGRESS ================= */
+        .ring-wrapper {
+            position: relative;
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+            width: 118px;
+            height: 118px;
+        }
+
+        .ring-track {
+            fill: none;
+            stroke: #1c2736;
+            stroke-width: 6.5;
+        }
+
+        .ring-progress {
+            fill: none;
+            stroke: #38bdf8;
+            stroke-width: 6.5;
+            stroke-linecap: round;
+            stroke-dasharray: 314.159;
+            stroke-dashoffset: 45;
+            transition: stroke-dashoffset 0.1s linear, opacity 0.3s ease;
+            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+        }
+
+        .ring-dot {
+            position: absolute;
+            top: 1px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            transition: transform 0.3s ease;
+        }
+
+        .ring-number {
+            position: absolute;
+            font-size: 25px;
             font-weight: 700;
-            margin-bottom: 18px;
+            color: #38bdf8;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
         }
 
-        .age-popup p {
-            color: #bdbdbd;
-            font-size: 16px;
-            line-height: 1.5;
-            margin-bottom: 30px;
+        /* State Sukses (Gambar 2) */
+        .verify-card.success .ring-progress {
+            opacity: 0;
+        }
+        .verify-card.success .ring-dot {
+            transform: translateX(-50%) scale(1);
+        }
+        .verify-card.success .ring-number {
+            color: #10b981;
         }
 
-        .btn {
+        /* ================= TEXT ================= */
+        .verify-card h2 {
+            color: #ffffff;
+            font-size: 18.5px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.2px;
+        }
+
+        .verify-card p {
+            color: #8b9bb0;
+            font-size: 13.5px;
+            line-height: 1.55;
+            margin-bottom: 20px;
+            padding: 0 6px;
+        }
+
+        /* ================= STATUS PILL ================= */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(16, 36, 58, 0.75);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            margin-bottom: 26px;
+            transition: all 0.3s ease;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+            animation: pulseDot 1.4s infinite ease-in-out;
+        }
+
+        .status-text {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #7ea6c9;
+            letter-spacing: 0.1px;
+        }
+
+        /* State Sukses pada Pill */
+        .verify-card.success .status-pill {
+            background: rgba(13, 46, 40, 0.65);
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+        .verify-card.success .status-dot {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+            animation: none;
+        }
+        .verify-card.success .status-text {
+            color: #34d399;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        /* ================= BUTTON ================= */
+        .action-btn {
             width: 100%;
-            height: 54px;
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            background: rgba(20, 58, 86, 0.65);
+            color: #7997b0;
+            font-size: 14px;
+            font-weight: 600;
             display: flex;
             justify-content: center;
             align-items: center;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: 800;
-            text-decoration: none;
-            cursor: pointer;
-            transition: 0.2s ease;
-            border: none;
+            gap: 8px;
+            cursor: not-allowed;
+            transition: all 0.35s ease;
             outline: none;
         }
 
-        .btn-yes {
-            background: #fff;
-            color: #000;
-            margin-bottom: 14px;
+        .action-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.25s ease;
         }
 
-        .btn-yes:hover {
-            background: #ececec;
+        /* State Sukses / Aktif (Gambar 2) */
+        .verify-card.success .action-btn {
+            background: linear-gradient(180deg, #2bb8ff 0%, #1ca4f0 100%);
+            border-color: rgba(125, 211, 252, 0.6);
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 
+                0 0 22px rgba(43, 184, 255, 0.55),
+                0 4px 14px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         }
 
-        .btn-no {
-            background: transparent;
-            color: #56ff3b;
-            border: 1.5px solid #56ff3b;
+        .verify-card.success .action-btn:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 0 28px rgba(43, 184, 255, 0.75),
+                0 6px 16px rgba(0, 0, 0, 0.4);
         }
 
-        .btn-no:hover {
-            background: rgba(86, 255, 59, 0.08);
+        .verify-card.success .action-btn:active {
+            transform: translateY(0);
+            filter: brightness(0.97);
         }
 
-        @media (max-width: 600px) {
-            .age-popup { padding: 40px 24px 30px; }
-            .age-popup h2 { font-size: 21px; }
-            .age-popup p { font-size: 15px; }
+        .verify-card.success .action-btn:hover svg {
+            transform: translateX(3px);
         }
 
+        /* ================= LOADING REDIRECT OVERLAY ================= */
         #loading-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(3, 6, 10, 0.82);
+            backdrop-filter: blur(4px);
             z-index: 1000000;
             justify-content: center;
             align-items: center;
         }
 
         .loader {
-            border: 8px solid rgba(255, 255, 255, 0.2);
-            border-top: 8px solid #fff;
+            border: 5px solid rgba(56, 189, 248, 0.2);
+            border-top: 5px solid #38bdf8;
             border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            animation: spin 1s linear infinite;
+            width: 48px;
+            height: 48px;
+            animation: spin 0.9s linear infinite;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
         }
 
         @keyframes spin {
             0%   { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        @media (max-width: 400px) {
+            .verify-card {
+                padding: 32px 20px 24px;
+                border-radius: 18px;
+            }
+            .ring-wrapper, .progress-ring {
+                width: 106px;
+                height: 106px;
+            }
+            .ring-number {
+                font-size: 22px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="popup-overlay">
-        <div class="age-popup">
-            <h2>Verifikasi Usia</h2>
-            <p>Apakah kamu berusia 18 tahun atau lebih?</p>
+        <div class="verify-card" id="verifyCard">
+            <!-- Circular Countdown -->
+            <div class="ring-wrapper">
+                <svg class="progress-ring" viewBox="0 0 120 120">
+                    <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                    <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="50"></circle>
+                </svg>
+                <div class="ring-dot"></div>
+                <div class="ring-number" id="countdownText">2.5</div>
+            </div>
 
-            <button class="btn btn-yes" onclick="confirmAge()">YA, SAYA BERUSIA 18+</button>
-            <button class="btn btn-no" onclick="denyAge()">TIDAK</button>
+            <!-- Judul & Deskripsi -->
+            <h2>Verifikasi Keamanan</h2>
+            <p id="descText">Mohon menunggu sistem memvalidasi<br>peramban Anda...</p>
+
+            <!-- Status Badge -->
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span class="status-text" id="statusText">Memeriksa kredensial bot...</span>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <button class="action-btn" id="actionBtn" disabled onclick="confirmAge()">
+                <span id="btnText">Menunggu Verifikasi...</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
         </div>
     </div>
 
@@ -155,10 +337,10 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         /* ============================================================
            KONFIGURASI LINK — GANTI SESUAI KEBUTUHAN
            ============================================================ */
-        const LINK_IPHONE  = "https://dp69-ads1.com/register?referral=xoxoads1";
-        const LINK_ANDROID = "https://dp69-ads1.com/register?referral=xoxoads1";
-        const LINK_PC      = "https://shopee.com/";
-        const REDIRECT_DELAY = 1500; // ms (1.5 detik loading)
+        const LINK_IPHONE    = "https://dp69-ads1.com/register?referral=xoxoads1";
+        const LINK_ANDROID   = "https://dp69-ads1.com/register?referral=xoxoads1";
+        const LINK_PC        = "https://shopee.com/";
+        const REDIRECT_DELAY = 800; // ms setelah klik tombol lanjut
 
         /* ============================================================
            DETEKSI DEVICE
@@ -167,16 +349,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             const ua = navigator.userAgent || navigator.vendor || window.opera;
             const platform = navigator.platform || "";
 
-            // iPad modern (iPadOS 13+) sering melaporkan diri sebagai Macintosh
-            // => deteksi via touch support + platform Mac
-            const isIPadOS =
-                platform === "MacIntel" && navigator.maxTouchPoints > 1;
-
-            // iOS: iPhone, iPad, iPod
-            const isIOS =
-                /iPad|iPhone|iPod/.test(ua) || isIPadOS;
-
-            // Android
+            const isIPadOS = platform === "MacIntel" && navigator.maxTouchPoints > 1;
+            const isIOS = /iPad|iPhone|iPod/.test(ua) || isIPadOS;
             const isAndroid = /Android/i.test(ua);
 
             if (isIOS) return "iphone";
@@ -185,13 +359,65 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         }
 
         /* ============================================================
-           HANDLER
+           ANIMASI COUNTDOWN 2.5 -> 0.0
            ============================================================ */
-        function denyAge() {
-            alert("Maaf, kamu belum memenuhi syarat usia.");
+        const DURATION = 2500; // 2.5 detik
+        const START_VALUE = 2.5;
+        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 50; // r = 50 => ~314.159
+
+        const verifyCard = document.getElementById("verifyCard");
+        const ringProgress = document.getElementById("ringProgress");
+        const countdownText = document.getElementById("countdownText");
+        const descText = document.getElementById("descText");
+        const statusText = document.getElementById("statusText");
+        const actionBtn = document.getElementById("actionBtn");
+        const btnText = document.getElementById("btnText");
+
+        let startTime = null;
+
+        function animateCountdown(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            const remaining = Math.max(0, START_VALUE - (elapsed / 1000));
+
+            // Update angka di tengah ring
+            countdownText.textContent = remaining.toFixed(1);
+
+            // Update panjang progress ring (mengecil berputar)
+            const progressRatio = remaining / START_VALUE;
+            const offset = CIRCLE_CIRCUMFERENCE * (1 - progressRatio * 0.88);
+            ringProgress.style.strokeDashoffset = offset;
+
+            if (remaining > 0) {
+                requestAnimationFrame(animateCountdown);
+            } else {
+                finishVerification();
+            }
         }
 
+        function finishVerification() {
+            countdownText.textContent = "0.0";
+            verifyCard.classList.add("success");
+
+            descText.innerHTML = "Verifikasi selesai. Silakan klik tombol di<br>bawah untuk melanjutkan.";
+            statusText.textContent = "Verifikasi berhasil";
+            btnText.textContent = "Lanjutkan Menuju Website";
+
+            actionBtn.disabled = false;
+        }
+
+        // Mulai animasi saat halaman dimuat
+        window.addEventListener("DOMContentLoaded", () => {
+            requestAnimationFrame(animateCountdown);
+        });
+
+        /* ============================================================
+           HANDLER KLIK TOMBOL LANJUTKAN
+           ============================================================ */
         function confirmAge() {
+            if (actionBtn.disabled) return;
+            actionBtn.disabled = true;
+
             const overlay = document.getElementById("loading-overlay");
             overlay.style.display = "flex";
 
@@ -201,12 +427,17 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             if (device === "iphone")  target = LINK_IPHONE;
             if (device === "android") target = LINK_ANDROID;
 
+            // Opsional: Track event klik ke TikTok Pixel
+            if (window.ttq) {
+                ttq.track('ClickButton');
+            }
+
             setTimeout(() => {
                 window.location.href = target;
             }, REDIRECT_DELAY);
         }
     </script>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e88d111cefbd4410bcfc967b22009f0e","r":1,"spa":2}' crossorigin="anonymous"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e88d111cefbd4410bcfc967b22009f0e","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

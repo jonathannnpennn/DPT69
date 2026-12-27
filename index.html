@@ -1,443 +1,410 @@
 <!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verifikasi Keamanan</title>
-
-<!-- TikTok Pixel Code Start -->
-<script>
-!function (w, d, t) {
-  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-
-
-  ttq.load('DCJHMRJC77U45FO0M5J0');
-  ttq.page();
-}(window, document, 'ttq');
-</script>
-<!-- TikTok Pixel Code End -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lanjutkan</title>
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', Arial, Helvetica, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 35%, #0d1726 0%, #060a12 70%, #03060a 100%);
-            color: #fff;
-            overflow: hidden;
-        }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000;
+    }
 
-        .popup-overlay {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            z-index: 999999;
-        }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      background:
+        linear-gradient(rgba(0,0,0,.30), rgba(0,0,0,.55)),
+        url("https://img.wagyua5.shop/uploads/dd6bb828-99d4-db6c-f710-dadd9db3d3ff.webp")
+        center center / cover no-repeat;
+      background-attachment: fixed;
+    }
 
-        .verify-card {
-            width: 360px;
-            max-width: 100%;
-            background: rgba(15, 22, 33, 0.92);
-            border: 1px solid rgba(56, 189, 248, 0.16);
-            border-radius: 20px;
-            padding: 38px 26px 28px;
-            text-align: center;
-            box-shadow: 
-                0 20px 50px rgba(0, 0, 0, 0.7),
-                inset 0 1px 0 rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(12px);
-        }
+    /* ================= CARD ================= */
+    .card {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      padding: 28px 22px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+    }
 
-        /* ================= RING PROGRESS ================= */
-        .ring-wrapper {
-            position: relative;
-            width: 118px;
-            height: 118px;
-            margin: 0 auto 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .preview {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
 
-        .progress-ring {
-            transform: rotate(-90deg);
-            width: 118px;
-            height: 118px;
-        }
+    /* ================= RING COUNTDOWN ================= */
+    .ring-wrapper {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .ring-track {
-            fill: none;
-            stroke: #1c2736;
-            stroke-width: 6.5;
-        }
+    .progress-ring {
+      transform: rotate(-90deg);
+      width: 118px;
+      height: 118px;
+    }
 
-        .ring-progress {
-            fill: none;
-            stroke: #38bdf8;
-            stroke-width: 6.5;
-            stroke-linecap: round;
-            stroke-dasharray: 314.159;
-            stroke-dashoffset: 45;
-            transition: stroke-dashoffset 0.1s linear, opacity 0.3s ease;
-            filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
-        }
+    .ring-track {
+      fill: none;
+      stroke: rgba(255,255,255,.14);
+      stroke-width: 6.5;
+    }
 
-        .ring-dot {
-            position: absolute;
-            top: 1px;
-            left: 50%;
-            transform: translateX(-50%) scale(0);
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #10b981;
-            box-shadow: 0 0 8px #10b981;
-            transition: transform 0.3s ease;
-        }
+    .ring-progress {
+      fill: none;
+      stroke: #ffd84d;
+      stroke-width: 6.5;
+      stroke-linecap: round;
+      stroke-dasharray: 314.159;
+      stroke-dashoffset: 45;
+      transition: stroke-dashoffset .1s linear, opacity .3s ease;
+      filter: drop-shadow(0 0 6px rgba(255,216,77,.55));
+    }
 
-        .ring-number {
-            position: absolute;
-            font-size: 25px;
-            font-weight: 700;
-            color: #38bdf8;
-            letter-spacing: 0.5px;
-            transition: color 0.3s ease;
-        }
+    .ring-dot {
+      position: absolute;
+      top: 1px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      transition: transform .3s ease;
+    }
 
-        /* State Sukses (Gambar 2) */
-        .verify-card.success .ring-progress {
-            opacity: 0;
-        }
-        .verify-card.success .ring-dot {
-            transform: translateX(-50%) scale(1);
-        }
-        .verify-card.success .ring-number {
-            color: #10b981;
-        }
+    .ring-number {
+      position: absolute;
+      font-size: 25px;
+      font-weight: 700;
+      color: #ffd84d;
+      letter-spacing: .5px;
+      transition: color .3s ease;
+    }
 
-        /* ================= TEXT ================= */
-        .verify-card h2 {
-            color: #ffffff;
-            font-size: 18.5px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            letter-spacing: 0.2px;
-        }
+    /* State sukses */
+    .card.success .ring-progress { opacity: 0; }
+    .card.success .ring-dot { transform: translateX(-50%) scale(1); }
+    .card.success .ring-number { color: #34d399; }
 
-        .verify-card p {
-            color: #8b9bb0;
-            font-size: 13.5px;
-            line-height: 1.55;
-            margin-bottom: 20px;
-            padding: 0 6px;
-        }
+    /* ================= TEXT ================= */
+    .card h2 {
+      color: #ffffff;
+      font-size: 18.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: .3px;
+    }
 
-        /* ================= STATUS PILL ================= */
-        .status-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 7px 15px;
-            border-radius: 999px;
-            background: rgba(16, 36, 58, 0.75);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            margin-bottom: 26px;
-            transition: all 0.3s ease;
-        }
+    .card p {
+      color: rgba(255,255,255,.72);
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
 
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 8px #38bdf8;
-            animation: pulseDot 1.4s infinite ease-in-out;
-        }
+    /* ================= STATUS PILL ================= */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      margin-bottom: 22px;
+      transition: all .3s ease;
+    }
 
-        .status-text {
-            font-size: 11.5px;
-            font-weight: 500;
-            color: #7ea6c9;
-            letter-spacing: 0.1px;
-        }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffd84d;
+      box-shadow: 0 0 8px #ffd84d;
+      animation: pulseDot 1.4s infinite ease-in-out;
+    }
 
-        /* State Sukses pada Pill */
-        .verify-card.success .status-pill {
-            background: rgba(13, 46, 40, 0.65);
-            border-color: rgba(16, 185, 129, 0.25);
-        }
-        .verify-card.success .status-dot {
-            background: #10b981;
-            box-shadow: 0 0 8px #10b981;
-            animation: none;
-        }
-        .verify-card.success .status-text {
-            color: #34d399;
-        }
+    .status-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,.65);
+      letter-spacing: .1px;
+    }
 
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.85); }
-        }
+    .card.success .status-pill {
+      background: rgba(16,185,129,.14);
+      border-color: rgba(52,211,153,.35);
+    }
+    .card.success .status-dot {
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: none;
+    }
+    .card.success .status-text { color: #34d399; }
 
-        /* ================= BUTTON ================= */
-        .action-btn {
-            width: 100%;
-            height: 50px;
-            border-radius: 12px;
-            border: 1px solid rgba(56, 189, 248, 0.22);
-            background: rgba(20, 58, 86, 0.65);
-            color: #7997b0;
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            cursor: not-allowed;
-            transition: all 0.35s ease;
-            outline: none;
-        }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .45; transform: scale(.85); }
+    }
 
-        .action-btn svg {
-            width: 16px;
-            height: 16px;
-            transition: transform 0.25s ease;
-        }
+    /* ================= BUTTON ================= */
+    .continue-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      color: rgba(255,255,255,.45);
+      background: rgba(255,255,255,.08);
+      cursor: not-allowed;
+      transition: transform .2s ease, box-shadow .2s ease,
+                  background .3s ease, color .3s ease;
+    }
 
-        /* State Sukses / Aktif (Gambar 2) */
-        .verify-card.success .action-btn {
-            background: linear-gradient(180deg, #2bb8ff 0%, #1ca4f0 100%);
-            border-color: rgba(125, 211, 252, 0.6);
-            color: #ffffff;
-            cursor: pointer;
-            box-shadow: 
-                0 0 22px rgba(43, 184, 255, 0.55),
-                0 4px 14px rgba(0, 0, 0, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-        }
+    .continue-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform .25s ease;
+    }
 
-        .verify-card.success .action-btn:hover {
-            filter: brightness(1.07);
-            transform: translateY(-1px);
-            box-shadow: 
-                0 0 28px rgba(43, 184, 255, 0.75),
-                0 6px 16px rgba(0, 0, 0, 0.4);
-        }
+    /* Aktif setelah verifikasi selesai */
+    .card.success .continue-btn {
+      color: #111;
+      border-color: transparent;
+      background: linear-gradient(135deg, #ffd84d, #ffad00);
+      box-shadow: 0 10px 26px rgba(255,174,0,.35);
+      cursor: pointer;
+    }
 
-        .verify-card.success .action-btn:active {
-            transform: translateY(0);
-            filter: brightness(0.97);
-        }
+    .card.success .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(255,174,0,.48);
+    }
 
-        .verify-card.success .action-btn:hover svg {
-            transform: translateX(3px);
-        }
+    .card.success .continue-btn:active { transform: translateY(0); }
 
-        /* ================= LOADING REDIRECT OVERLAY ================= */
-        #loading-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(3, 6, 10, 0.82);
-            backdrop-filter: blur(4px);
-            z-index: 1000000;
-            justify-content: center;
-            align-items: center;
-        }
+    .card.success .continue-btn:hover svg { transform: translateX(3px); }
 
-        .loader {
-            border: 5px solid rgba(56, 189, 248, 0.2);
-            border-top: 5px solid #38bdf8;
-            border-radius: 50%;
-            width: 48px;
-            height: 48px;
-            animation: spin 0.9s linear infinite;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
-        }
+    /* ================= LOADING OVERLAY ================= */
+    #loading-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.82);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000000;
+      justify-content: center;
+      align-items: center;
+    }
 
-        @keyframes spin {
-            0%   { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+    .loader {
+      border: 5px solid rgba(255,216,77,.2);
+      border-top: 5px solid #ffd84d;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      animation: spin .9s linear infinite;
+      box-shadow: 0 0 15px rgba(255,216,77,.35);
+    }
 
-        @media (max-width: 400px) {
-            .verify-card {
-                padding: 32px 20px 24px;
-                border-radius: 18px;
-            }
-            .ring-wrapper, .progress-ring {
-                width: 106px;
-                height: 106px;
-            }
-            .ring-number {
-                font-size: 22px;
-            }
-        }
-    </style>
+    @keyframes spin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 400px) {
+      .card { padding: 22px 18px; border-radius: 16px; }
+      .ring-wrapper, .progress-ring { width: 104px; height: 104px; }
+      .ring-number { font-size: 22px; }
+      .continue-btn { font-size: 16px; }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="popup-overlay">
-        <div class="verify-card" id="verifyCard">
-            <!-- Circular Countdown -->
-            <div class="ring-wrapper">
-                <svg class="progress-ring" viewBox="0 0 120 120">
-                    <circle class="ring-track" cx="60" cy="60" r="50"></circle>
-                    <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="50"></circle>
-                </svg>
-                <div class="ring-dot"></div>
-                <div class="ring-number" id="countdownText">2.5</div>
-            </div>
+  <main class="card" id="verifyCard">
+    <img
+      class="preview"
+      src="https://img.wagyua5.shop/uploads/dd6bb828-99d4-db6c-f710-dadd9db3d3ff.webp"
+      alt="Lanjutkan"
+      loading="eager"
+    >
 
-            <!-- Judul & Deskripsi -->
-            <h2>Verifikasi Keamanan</h2>
-            <p id="descText">Mohon menunggu sistem memvalidasi<br>peramban Anda...</p>
-
-            <!-- Status Badge -->
-            <div class="status-pill">
-                <span class="status-dot"></span>
-                <span class="status-text" id="statusText">Memeriksa kredensial bot...</span>
-            </div>
-
-            <!-- Tombol Aksi -->
-            <button class="action-btn" id="actionBtn" disabled onclick="confirmAge()">
-                <span id="btnText">Menunggu Verifikasi...</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </button>
-        </div>
+    <!-- Circular Countdown -->
+    <div class="ring-wrapper">
+      <svg class="progress-ring" viewBox="0 0 120 120">
+        <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="50"></circle>
+      </svg>
+      <div class="ring-dot"></div>
+      <div class="ring-number" id="countdownText">2.5</div>
     </div>
 
-    <div id="loading-overlay">
-        <div class="loader"></div>
+    <h2>Verifikasi Keamanan</h2>
+    <p id="descText">Mohon menunggu sistem memvalidasi<br>peramban Anda...</p>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span class="status-text" id="statusText">Memeriksa kredensial bot...</span>
     </div>
 
-    <script>
-        /* ============================================================
-           KONFIGURASI LINK — GANTI SESUAI KEBUTUHAN
-           ============================================================ */
-        const LINK_IPHONE    = "https://dp69-ads1.com/register?referral=xoxoads1";
-        const LINK_ANDROID   = "https://dp69-ads1.com/register?referral=xoxoads1";
-        const LINK_PC        = "https://shopee.com/";
-        const REDIRECT_DELAY = 800; // ms setelah klik tombol lanjut
+    <button class="continue-btn" id="actionBtn" disabled onclick="confirmAge()">
+      <span id="btnText">Menunggu Verifikasi...</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+  </main>
 
-        /* ============================================================
-           DETEKSI DEVICE
-           ============================================================ */
-        function detectDevice() {
-            const ua = navigator.userAgent || navigator.vendor || window.opera;
-            const platform = navigator.platform || "";
+  <div id="loading-overlay">
+    <div class="loader"></div>
+  </div>
 
-            const isIPadOS = platform === "MacIntel" && navigator.maxTouchPoints > 1;
-            const isIOS = /iPad|iPhone|iPod/.test(ua) || isIPadOS;
-            const isAndroid = /Android/i.test(ua);
+  <script>
+    /* ============================================================
+       KONFIGURASI LINK — GANTI SESUAI KEBUTUHAN
+       ============================================================ */
+    const LINK_IPHONE    = "https://dp69-ads1.com/register?referral=xoxoads1";
+    const LINK_ANDROID   = "https://dp69-ads1.com/register?referral=xoxoads1";
+    const LINK_PC        = "https://shopee.com/";
+    const REDIRECT_DELAY = 800; // ms setelah klik tombol lanjut
 
-            if (isIOS) return "iphone";
-            if (isAndroid) return "android";
-            return "pc";
-        }
+    /* ============================================================
+       DETEKSI DEVICE
+       ============================================================ */
+    function detectDevice() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const platform = navigator.platform || "";
 
-        /* ============================================================
-           ANIMASI COUNTDOWN 2.5 -> 0.0
-           ============================================================ */
-        const DURATION = 2500; // 2.5 detik
-        const START_VALUE = 2.5;
-        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 50; // r = 50 => ~314.159
+      const isIPadOS = platform === "MacIntel" && navigator.maxTouchPoints > 1;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || isIPadOS;
+      const isAndroid = /Android/i.test(ua);
 
-        const verifyCard = document.getElementById("verifyCard");
-        const ringProgress = document.getElementById("ringProgress");
-        const countdownText = document.getElementById("countdownText");
-        const descText = document.getElementById("descText");
-        const statusText = document.getElementById("statusText");
-        const actionBtn = document.getElementById("actionBtn");
-        const btnText = document.getElementById("btnText");
+      if (isIOS) return "iphone";
+      if (isAndroid) return "android";
+      return "pc";
+    }
 
-        let startTime = null;
+    /* ============================================================
+       ANIMASI COUNTDOWN 2.5 -> 0.0
+       ============================================================ */
+    const DURATION = 2500;               // 2.5 detik
+    const START_VALUE = 2.5;
+    const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 50; // r = 50 => ~314.159
 
-        function animateCountdown(timestamp) {
-            if (!startTime) startTime = timestamp;
-            const elapsed = timestamp - startTime;
-            const remaining = Math.max(0, START_VALUE - (elapsed / 1000));
+    const verifyCard    = document.getElementById("verifyCard");
+    const ringProgress  = document.getElementById("ringProgress");
+    const countdownText = document.getElementById("countdownText");
+    const descText      = document.getElementById("descText");
+    const statusText    = document.getElementById("statusText");
+    const actionBtn     = document.getElementById("actionBtn");
+    const btnText       = document.getElementById("btnText");
 
-            // Update angka di tengah ring
-            countdownText.textContent = remaining.toFixed(1);
+    let startTime = null;
 
-            // Update panjang progress ring (mengecil berputar)
-            const progressRatio = remaining / START_VALUE;
-            const offset = CIRCLE_CIRCUMFERENCE * (1 - progressRatio * 0.88);
-            ringProgress.style.strokeDashoffset = offset;
+    function animateCountdown(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const elapsed   = timestamp - startTime;
+      const remaining = Math.max(0, START_VALUE - (elapsed / 1000));
 
-            if (remaining > 0) {
-                requestAnimationFrame(animateCountdown);
-            } else {
-                finishVerification();
-            }
-        }
+      countdownText.textContent = remaining.toFixed(1);
 
-        function finishVerification() {
-            countdownText.textContent = "0.0";
-            verifyCard.classList.add("success");
+      const progressRatio = remaining / START_VALUE;
+      const offset = CIRCLE_CIRCUMFERENCE * (1 - progressRatio * 0.88);
+      ringProgress.style.strokeDashoffset = offset;
 
-            descText.innerHTML = "Verifikasi selesai. Silakan klik tombol di<br>bawah untuk melanjutkan.";
-            statusText.textContent = "Verifikasi berhasil";
-            btnText.textContent = "Lanjutkan Menuju Website";
+      if (remaining > 0) {
+        requestAnimationFrame(animateCountdown);
+      } else {
+        finishVerification();
+      }
+    }
 
-            actionBtn.disabled = false;
-        }
+    function finishVerification() {
+      countdownText.textContent = "0.0";
+      verifyCard.classList.add("success");
 
-        // Mulai animasi saat halaman dimuat
-        window.addEventListener("DOMContentLoaded", () => {
-            requestAnimationFrame(animateCountdown);
-        });
+      descText.innerHTML = "Verifikasi selesai. Silakan klik tombol di<br>bawah untuk melanjutkan.";
+      statusText.textContent = "Verifikasi berhasil";
+      btnText.textContent = "Lanjutkan";
 
-        /* ============================================================
-           HANDLER KLIK TOMBOL LANJUTKAN
-           ============================================================ */
-        function confirmAge() {
-            if (actionBtn.disabled) return;
-            actionBtn.disabled = true;
+      actionBtn.disabled = false;
+    }
 
-            const overlay = document.getElementById("loading-overlay");
-            overlay.style.display = "flex";
+    window.addEventListener("DOMContentLoaded", () => {
+      requestAnimationFrame(animateCountdown);
+    });
 
-            const device = detectDevice();
+    /* ============================================================
+       HANDLER KLIK TOMBOL LANJUTKAN
+       ============================================================ */
+    function confirmAge() {
+      if (actionBtn.disabled) return;
+      actionBtn.disabled = true;
 
-            let target = LINK_PC;
-            if (device === "iphone")  target = LINK_IPHONE;
-            if (device === "android") target = LINK_ANDROID;
+      const overlay = document.getElementById("loading-overlay");
+      overlay.style.display = "flex";
 
-            // Opsional: Track event klik ke TikTok Pixel
-            if (window.ttq) {
-                ttq.track('ClickButton');
-            }
+      const device = detectDevice();
 
-            setTimeout(() => {
-                window.location.href = target;
-            }, REDIRECT_DELAY);
-        }
-    </script>
+      let target = LINK_PC;
+      if (device === "iphone")  target = LINK_IPHONE;
+      if (device === "android") target = LINK_ANDROID;
 
-    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e88d111cefbd4410bcfc967b22009f0e","r":1,"spa":2}' crossorigin="anonymous"></script>
+      // Opsional: Track event klik ke TikTok Pixel
+      if (window.ttq) {
+        ttq.track('ClickButton');
+      }
+
+      setTimeout(() => {
+        window.location.href = target;
+      }, REDIRECT_DELAY);
+    }
+  </script>
+
+  <script type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+          integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+          data-cf-beacon='{"version":"2024.11.0","token":"e88d111cefbd4410bcfc967b22009f0e","r":1,"spa":2}'
+          crossorigin="anonymous"></script>
 </body>
 </html>
